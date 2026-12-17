@@ -168,7 +168,6 @@ class SimpleRpMenu extends Plugin
                 $event->rules['simplerpmenu/<siteHandle:\w+>'] = 'simple-rp-menu/simple-rp-menu';
                 $event->rules['simplerpmenu/menu-new/<siteHandle:\w+>'] = 'simple-rp-menu/simple-rp-menu/menu-new';
                 $event->rules['simplerpmenu/delete-menu'] = 'simple-rp-menu/simple-rp-menu/delete-menu';
-                $event->rules['simplerpmenu/delete-menu/<menuId:\d+>'] = 'simple-rp-menu/simple-rp-menu/delete-menu';
                 $event->rules['simplerpmenu/menu-edit/<menuId:\d+>'] = 'simple-rp-menu/simple-rp-menu/menu-edit';
                 $event->rules['simplerpmenu/menu-edit/'] = 'simple-rp-menu/simple-rp-menu';
                 $event->rules['simplerpmenu/menu-items/<menuId:\d+>'] = 'simple-rp-menu/simple-rp-menu-items/edit';

@@ -327,10 +327,15 @@
 				<div class="buttons simplerpbuttonedititems">
 					<div class="btngroup submit first">
 						<input type="submit" class="btn submit" value="{{ 'Save'|t('simple-rp-menu') }}">
-						<a class="btn" href="{{ url('simplerpmenu/delete-menu/' ~ menu.id) }}" onclick="return confirm_delete();">{{ "Delete"|t('simple-rp-menu') }}</a>
+						<button type="submit" class="btn" form="delete-menu-form" onclick="return confirm_delete();">{{ "Delete"|t('simple-rp-menu') }}</button>
 					</div>
 				</div>
 			</form>
 		</div>
+		<form method="post" id="delete-menu-form" accept-charset="UTF-8">
+			{{ csrfInput() }}
+			<input type="hidden" name="action" value="simple-rp-menu/simple-rp-menu/delete-menu" />
+			<input type="hidden" name="menuID" value="{{ menu.id }}" />
+		</form>
 	</div>
 {% endset %}

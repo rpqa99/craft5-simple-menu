@@ -44,14 +44,29 @@ class SimpleRpMenuItemsController extends Controller
     // =========================================================================
 
     /**
-     * @var    bool|array Allows anonymous access to this controller's actions.
-     *         The actions must be in 'kebab-case'
+     * @var    bool|array No action is open to visitors: menus are managed in the control panel only.
      * @access protected
      */
-    protected  array|int|bool $allowAnonymous = ['edit', 'save-menu-items'];
+    protected  array|int|bool $allowAnonymous = self::ALLOW_ANONYMOUS_NEVER;
 
     // Public Methods
     // =========================================================================
+
+    /**
+     * Every action needs a signed-in user who may use the control panel, and a request made there.
+     *
+     * @inheritdoc
+     */
+    public function beforeAction($action): bool
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+        $this->requireCpRequest();
+        $this->requirePermission('accessCp');
+
+        return true;
+    }
 
     /**
      * Handle a request going to our plugin's index action URL,

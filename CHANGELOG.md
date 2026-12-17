@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## 1.1.1 - 2026-12-17
+### Security
+- Creating, editing and deleting menus and their items now needs a signed-in user with access to the control panel, and a control panel request. Update every site that uses this plugin.
+- A menu is deleted only by a POST request with a CSRF token, not by a link.
+
 ## 1.1.0 - 2024-03-22
 ### Added
 - Dynamic dropdown menus with automatic structure and entry fetching.

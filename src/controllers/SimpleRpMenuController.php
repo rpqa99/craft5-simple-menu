@@ -46,14 +46,29 @@ class SimpleRpMenuController extends Controller
     // =========================================================================
 
     /**
-     * @var    bool|array Allows anonymous access to this controller's actions.
-     *         The actions must be in 'kebab-case'
+     * @var    bool|array No action is open to visitors: menus are managed in the control panel only.
      * @access protected
      */
-    protected  array|int|bool $allowAnonymous = ['index', 'menu-new', 'save-menu', 'delete-menu', 'menu-edit'];
+    protected  array|int|bool $allowAnonymous = self::ALLOW_ANONYMOUS_NEVER;
 
     // Public Methods
     // =========================================================================
+
+    /**
+     * Every action needs a signed-in user who may use the control panel, and a request made there.
+     *
+     * @inheritdoc
+     */
+    public function beforeAction($action): bool
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+        $this->requireCpRequest();
+        $this->requirePermission('accessCp');
+
+        return true;
+    }
 
     /**
      * Handle a request going to our plugin's index action URL,
@@ -143,8 +158,10 @@ class SimpleRpMenuController extends Controller
 
     public function actionDeleteMenu()
     {
+        // Never by a link: a POST carries the CSRF token
+        $this->requirePostRequest();
+
         if (Craft::$app->request->getIsAjax()) {
-            $this->requirePostRequest();
             $this->requireAcceptsJson();
 
             if (SimpleRpMenu::$plugin->simplerpmenu->deleteMenuById(Craft::$app->request->post('menuID'))) {
@@ -153,10 +170,13 @@ class SimpleRpMenuController extends Controller
                 return $this->asJson($returnData);
             };
         } else {
-            $menuId = Craft::$app->request->getSegment(3);
+            $menuId = (int) Craft::$app->request->getBodyParam('menuID');
 
             if ($menuId) {
                 $menu = SimpleRpMenu::$plugin->simplerpmenu->getMenuById($menuId);
+                if (!$menu) {
+                    return $this->redirect("simplerpmenu");
+                }
                 if (SimpleRpMenu::$plugin->simplerpmenu->deleteMenuById($menuId)) {
                     Craft::$app->getSession()->setNotice(Craft::t('simple-rp-menu', 'Menu deleted successfully.'));
                 } else {
